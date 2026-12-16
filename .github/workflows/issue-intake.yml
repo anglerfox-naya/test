@@ -1,0 +1,46 @@
+name: Issue intake
+# No AI here. Labels the source, enforces the agent cap and lints the structure of every issue against its form.
+# People draft through Kai in Cliq; agents file with the issue-intake skill.
+on:
+  issues:
+    types: [opened, edited, reopened]
+concurrency:
+  group: intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+  issues: write
+jobs:
+  intake:
+    if: >-
+      vars.AI_PAUSED != 'true' &&
+      !contains(github.event.issue.labels.*.name, 'ai:paused') &&
+      github.event.sender.login != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+      ACTION: ${{ github.event.action }}
+      SENDER: ${{ github.event.sender.login }}
+      SENDER_TYPE: ${{ github.event.sender.type }}
+      AUTHOR: ${{ github.event.issue.user.login }}
+      ASSOC: ${{ github.event.issue.author_association }}
+      LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+      AGENT_LOGINS: ${{ vars.AGENT_LOGINS }}
+      AGENT_DAILY_CAP: ${{ vars.AGENT_DAILY_CAP }}
+      CLIQ_WEBHOOK_URL: ${{ secrets.CLIQ_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Decide
+        id: decide
+        run: bash .github/scripts/intake.sh decide
+
+      - name: Structure lint
+        if: steps.decide.outputs.lint == 'true'
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || pip install --quiet pyyaml
+          bash .github/scripts/intake.sh lint

@@ -1,0 +1,193 @@
+name: "Feature"
+description: "New or changed behaviour. The business contract: what and why, never how. Usually written by the intake agent."
+title: "[Feature]: "
+labels: ["type:feature", "state:intake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is the **business contract**: it captures *what* and *why*, not *how*. The technical design is produced later and linked back here.
+        **Title:** one line, phrased as an outcome ("Merchants can duplicate a discount template").
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary"
+      description: "At most 5 lines in business words. This is the part the owner approves."
+    validations:
+      required: true
+
+  - type: input
+    id: app_area
+    attributes:
+      label: "App and area"
+      placeholder: "KartDiscount: discount templates"
+    validations:
+      required: true
+
+  - type: input
+    id: requested_by
+    attributes:
+      label: "Requested by"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Business Context / Problem Statement"
+      description: "The why. Cover all three parts."
+      value: |
+        **Current problem:**
+        _What is happening today that shouldn't be, or not happening that should?_
+
+        **Business impact:**
+        _Who is affected and how much? Quantify: time, money, support load, churn, installs._
+
+        **Goal:**
+        _What does success look like in business terms?_
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: "Requirements"
+      description: "Behaviour, not implementation. Number them R-1, R-2..."
+      placeholder: |
+        - R-1: A merchant can duplicate an existing discount template from the templates list.
+        - R-2: The copy opens in edit mode with the name suffixed "(copy)".
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance Criteria"
+      description: "Given / When / Then with IDs. Each one independently testable; at least one negative scenario."
+      value: |
+        ```gherkin
+        Scenario: AC-1 <name>
+          Given <starting state>
+          When <action>
+          Then <observable outcome>
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: success_metric
+    attributes:
+      label: "Success Metric"
+      description: "Metric, baseline, target, window, source. Unknown baseline: write how it will be measured."
+      placeholder: |
+        - Metric: support tickets tagged "discount setup" per week
+        - Baseline: 14/week (Sep 2026) | Target: under 5/week | Window: 4 weeks after 100% rollout
+        - Source: Chatwoot tag report
+    validations:
+      required: true
+
+  - type: textarea
+    id: ui_intent
+    attributes:
+      label: "UI/UX Intent"
+      description: "One or two lines, or N/A."
+    validations:
+      required: false
+
+  - type: textarea
+    id: edge_cases
+    attributes:
+      label: "Edge Cases"
+      description: "Known tricky inputs, states or failures, numbered EC-1, EC-2..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies / Affected Areas"
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: "Known Constraints"
+      description: "Platform, plan, API version, legal, deadlines. Not solutions."
+    validations:
+      required: false
+
+  - type: textarea
+    id: options
+    attributes:
+      label: "Options Considered"
+    validations:
+      required: false
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: "Out of Scope"
+      description: "At least two specific items."
+    validations:
+      required: true
+
+  - type: textarea
+    id: decisions
+    attributes:
+      label: "Decisions and clarifications"
+      description: "Every question asked while drafting, the answer, and what was decided. Kai and the issue-intake skill fill this in; agents note what they assumed."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: risk_tier
+    attributes:
+      label: "Risk Tier"
+      description: "High if it touches payments, checkout, discount functions, app scopes, large-table migrations or extensions; medium if it changes existing merchant-facing behaviour; else low."
+      options: ["low", "medium", "high"]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Suggested Priority"
+      options: ["p0", "p1", "p2", "p3"]
+    validations:
+      required: false
+
+  - type: dropdown
+    id: rollout
+    attributes:
+      label: "Rollout Preference"
+      options:
+        - "Feature flag, percentage ramp"
+        - "Feature flag, merchant allowlist first"
+        - "Feature flag, all at once"
+        - "No flag needed"
+    validations:
+      required: false
+
+  - type: textarea
+    id: customer_refs
+    attributes:
+      label: "Customer References"
+      description: "Ticket IDs or shop domains that asked for this. No personal data."
+    validations:
+      required: false
+
+  - type: textarea
+    id: definition_of_done
+    attributes:
+      label: "Definition of Done"
+      value: |
+        - [ ] All acceptance criteria pass as automated tests
+        - [ ] Static analysis and style checks pass
+        - [ ] No new console errors or warnings
+        - [ ] Existing test suite still green
+        - [ ] Shipped behind a feature flag with a tested rollback
+        - [ ] Success metric is measurable in production
+    validations:
+      required: true

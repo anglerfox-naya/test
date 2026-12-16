@@ -1,0 +1,88 @@
+name: "Operations"
+description: "Work that needs doing but may not change code: a server task, an App Store listing change, a config change, a reply that needs an engineer."
+title: "[Ops]: "
+labels: ["type:ops", "state:intake"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary"
+      description: "At most 5 lines in business words: what needs doing and why."
+    validations:
+      required: true
+
+  - type: input
+    id: app_area
+    attributes:
+      label: "App and area"
+      placeholder: "Popup app: production server"
+    validations:
+      required: true
+
+  - type: input
+    id: requested_by
+    attributes:
+      label: "Requested by"
+    validations:
+      required: true
+
+  - type: textarea
+    id: action
+    attributes:
+      label: "Action needed"
+      description: "The concrete action, step by step if known."
+    validations:
+      required: true
+
+  - type: textarea
+    id: urgency
+    attributes:
+      label: "Urgency and deadline"
+      placeholder: "Before the PHP 8.5 cut-over on Jan 10; merchants unaffected until then."
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected
+    attributes:
+      label: "Who or what is affected"
+    validations:
+      required: true
+
+  - type: textarea
+    id: verify
+    attributes:
+      label: "How to verify it is done"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence and links"
+    validations:
+      required: false
+
+  - type: textarea
+    id: decisions
+    attributes:
+      label: "Decisions and clarifications"
+      description: "Every question asked while drafting, the answer, and what was decided. Kai and the issue-intake skill fill this in; agents note what they assumed."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: risk_tier
+    attributes:
+      label: "Risk Tier"
+      options: ["low", "medium", "high"]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Suggested Priority"
+      options: ["p0", "p1", "p2", "p3"]
+    validations:
+      required: false

@@ -6,7 +6,6 @@
 .agents/skills/issue-intake/scripts/issue.sh
 .github/ISSUE_TEMPLATE/bug.yml
 .github/ISSUE_TEMPLATE/config.yml
-.github/ISSUE_TEMPLATE/content.yml
 .github/ISSUE_TEMPLATE/feature.yml
 .github/ISSUE_TEMPLATE/ops.yml
 .github/scripts/intake.sh

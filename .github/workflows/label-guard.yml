@@ -1,0 +1,27 @@
+name: Label guard
+# Only the intake check may set source:* labels (it decides them from the account that opened the issue).
+# Labels set by the workflows' own token never reach this workflow, so any source:* label seen here was set by
+# a person or an agent, and is removed. Later stages add their own rules here (approval, priority).
+on:
+  issues:
+    types: [labeled]
+permissions:
+  issues: write
+jobs:
+  guard:
+    if: startsWith(github.event.label.name, 'source:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      N: ${{ github.event.issue.number }}
+      LABEL: ${{ github.event.label.name }}
+    steps:
+      - name: Remove a source label set by hand
+        run: |
+          set -euo pipefail
+          enc() { jq -rn --arg s "$1" '$s|@uri'; }
+          gh api -X DELETE "repos/$R/issues/$N/labels/$(enc "$LABEL")" >/dev/null || true
+          gh api -X POST "repos/$R/issues/$N/comments" \
+            -f body="Removed \`$LABEL\`: source labels are set only by the intake check, from the account that opened the issue." >/dev/null

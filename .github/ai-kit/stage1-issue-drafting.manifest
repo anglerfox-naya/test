@@ -1,0 +1,15 @@
+# Files installed by the ai_scratchpad kit stage1-issue-drafting (written by its install.sh; do not edit).
+# The next install deletes any file listed here that the kit no longer ships.
+.agents/skills/issue-intake/SKILL.md
+.agents/skills/issue-intake/references/feasibility-checklist.md
+.agents/skills/issue-intake/references/type-guide.md
+.agents/skills/issue-intake/scripts/issue.sh
+.github/ISSUE_TEMPLATE/bug.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/content.yml
+.github/ISSUE_TEMPLATE/feature.yml
+.github/ISSUE_TEMPLATE/ops.yml
+.github/scripts/intake.sh
+.github/scripts/issue_lint.py
+.github/workflows/issue-intake.yml
+.github/workflows/label-guard.yml

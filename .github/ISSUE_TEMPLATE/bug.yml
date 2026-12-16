@@ -1,0 +1,103 @@
+name: "Bug"
+description: "Something that worked, or should work, is broken. Usually filed by agents or the intake agent."
+title: "[Bug]: "
+labels: ["type:bug", "state:intake"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary"
+      description: "At most 5 lines in business words: what is broken, who is affected, why it matters now."
+    validations:
+      required: true
+
+  - type: input
+    id: app_area
+    attributes:
+      label: "App and area"
+      placeholder: "KartDiscount: discount templates list"
+    validations:
+      required: true
+
+  - type: input
+    id: requested_by
+    attributes:
+      label: "Requested by"
+      description: "A person, or the agent plus its ticket or task reference."
+      placeholder: "support-agent, Chatwoot conversation 48213"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      placeholder: |
+        1. Open the app on a store with 3 templates
+        2. Click Duplicate on any template
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behaviour"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behaviour"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Store or environment"
+      description: "Shop domain, plan, theme, browser, app version. Never passwords or tokens."
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence and links"
+      description: "Logs, screenshots, failing test, ticket link. Remove customer names, emails and phone numbers."
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact"
+      description: "How many merchants or orders are affected, and since when. Write Unknown if not known."
+    validations:
+      required: true
+
+  - type: textarea
+    id: decisions
+    attributes:
+      label: "Decisions and clarifications"
+      description: "Every question asked while drafting, the answer, and what was decided. Kai and the issue-intake skill fill this in; agents note what they assumed."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: risk_tier
+    attributes:
+      label: "Risk Tier"
+      description: "High if the fix touches payments, checkout, discount functions, app scopes, large-table migrations or extensions; medium if it changes existing merchant-facing behaviour; else low."
+      options: ["low", "medium", "high"]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Suggested Priority"
+      description: "A suggestion. The PM agent sets the real priority unless a person does."
+      options: ["p0", "p1", "p2", "p3"]
+    validations:
+      required: false
